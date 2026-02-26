@@ -1,12 +1,14 @@
-// NavigationMenu.jsx
-import React, { useState } from 'react';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function NavigationMenu({
   scrollToSection,
   handleLogin,
   handleRegister,
+  handleDashboard,
 }) {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();   // ✅ ADD THIS
 
   const handleSearch = () => {
     alert(`Searching for: ${searchQuery}`);
@@ -17,13 +19,11 @@ function NavigationMenu({
       <div className="container">
         <div className="nav-content">
 
-          {/* Logo */}
-          <div className="logo" onClick={() => scrollToSection('home')}>
+          <div className="logo" onClick={() => scrollToSection("home")}>
             <span className="logo-icon">💳</span>
             <span className="logo-text">VCard</span>
           </div>
 
-          {/* Desktop Search Bar */}
           <div className="nav-search hidden md:flex flex-1 mx-4">
             <input
               type="text"
@@ -34,14 +34,31 @@ function NavigationMenu({
             <button onClick={handleSearch}>Search</button>
           </div>
 
-          {/* Desktop Action Buttons */}
           <div className="nav-actions desktop-menu">
-            <button onClick={handleLogin} className="btn-secondary">
-              Login
-            </button>
-            <button onClick={handleRegister} className="btn-primary">
-              Registration
-            </button>
+            {localStorage.getItem("authToken") ? (
+              <>
+                <button onClick={handleDashboard} className="btn-primary">
+                  Dashboard
+                </button>
+
+                <button
+                  onClick={() => navigate("/logout")}   // ✅ Now it works
+                  className="logout-btn"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <button onClick={handleLogin} className="btn-secondary">
+                  Login
+                </button>
+
+                <button onClick={handleRegister} className="btn-primary">
+                  Registration
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

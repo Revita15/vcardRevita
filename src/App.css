@@ -1,3 +1,6 @@
+body {
+  font-family: "Poppins", sans-serif;
+}
 html {
   scroll-behavior: smooth;
 }
@@ -209,7 +212,7 @@ body {
 
 .btn-secondary:hover {
   background: var(--primary-color);
-  color: white;
+  color: rgb(255, 255, 255);
 }
 
 .btn-outline,
@@ -319,8 +322,10 @@ body {
 }
 
 .stat-label {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   opacity: 0.9;
+  color: #D1DAE5!important;
+
 }
 
 /* Phone Mockup */
@@ -1405,7 +1410,7 @@ button.text-purple-600 {
 /* --------------------------------------------------------------------- */
 
 /* Vendor Dashbord */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
 
 /* Reset and Base Styles */
 * {
@@ -1476,25 +1481,8 @@ body {
   border-radius: 3px;
 }
 
-/* User Profile */
-.user-profile {
-  text-align: center;
-  padding: 0 1.5rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
 
-.user-avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background-color: white;
-  margin: 0 auto 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  color: var(--primary);
-}
+
 
 .user-name {
   font-size: 1.1rem;
@@ -1666,12 +1654,13 @@ body {
 }
 
 .stat-label {
-  font-size: 0.85rem;
-  color: var(--text-light);
+  font-size: 0.87rem;
+  color: #D1DAE5!important;
   font-weight: 500;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+
 }
 
 .stat-value {
@@ -2195,7 +2184,9 @@ td {
   }
   
   .stat-label {
-    font-size: 0.75rem;
+    font-size: 0.77rem;
+  color: #D1DAE5!important;
+
   }
   
   .stat-change {
@@ -2221,3 +2212,4 @@ td {
     break-inside: avoid;
   }
 }
+/* ------------------------------------------------------------------------------ */

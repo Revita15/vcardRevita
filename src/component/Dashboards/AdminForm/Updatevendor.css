@@ -1,0 +1,593 @@
+/* ===========================
+   UpdateVendor.css
+   Responsive & Self-contained
+   =========================== */
+
+/* ---------- Page Wrapper ---------- */
+.uv-page {
+  min-height: 100vh;
+  background: #f0f2f5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- Main Container ---------- */
+.uv-container {
+  width: 100%;
+  max-width: 1200px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.uv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.uv-header-text h2 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.uv-header-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.uv-btn-back {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.uv-btn-back:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Message Bar ---------- */
+.uv-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+
+.uv-message--success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+.uv-message--error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+.uv-message--info    { background: #e0f2fe; color: #0c4a6e; border-left: 4px solid #0ea5e9; }
+
+.uv-message-retry {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  color: inherit;
+  padding: 0;
+}
+
+/* ---------- Scroll Container ---------- */
+.uv-scroll {
+  padding: 24px 28px;
+  overflow-y: auto;
+  max-height: calc(100vh - 140px);
+}
+
+/* ---------- Empty State ---------- */
+.uv-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+}
+
+.uv-empty-icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+}
+
+.uv-empty h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.uv-empty p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Cards Grid ---------- */
+.uv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- Card ---------- */
+.uv-card {
+  background: #fff;
+  border: 1px solid #e8eaed;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.25s, transform 0.25s;
+  animation: uv-scale-in 0.3s ease both;
+}
+
+.uv-card:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.uv-card--inactive {
+  border-color: #fecaca;
+  background: #fffafa;
+}
+
+@keyframes uv-scale-in {
+  from { transform: scale(0.96); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* ---------- Card Header ---------- */
+.uv-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #f1f3f5;
+  flex-wrap: wrap;
+}
+
+.uv-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f3460, #533483);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uv-avatar--inactive {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+}
+
+.uv-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.uv-card-info h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uv-card-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Status Badge ---------- */
+.uv-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.uv-badge--active   { background: #d1fae5; color: #065f46; }
+.uv-badge--inactive { background: #fee2e2; color: #991b1b; }
+
+/* ---------- Card Body ---------- */
+.uv-card-body {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.uv-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #444;
+}
+
+.uv-info-icon { font-size: 1rem; flex-shrink: 0; }
+
+.uv-info-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Expanded Section ---------- */
+.uv-card-expanded {
+  border-bottom: 1px solid #e8eaed;
+  background: #f8f9fb;
+  animation: uv-slide-down 0.2s ease;
+}
+
+@keyframes uv-slide-down {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Read View ---- */
+.uv-details {
+  padding: 16px 18px;
+}
+
+.uv-details h4 {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.uv-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.uv-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.uv-detail--full {
+  grid-column: 1 / -1;
+}
+
+.uv-detail-label {
+  font-size: 0.75rem;
+  color: #888;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.uv-detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  word-break: break-word;
+}
+
+.uv-tagline {
+  color: #533483;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.uv-link {
+  color: #0f3460;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.uv-link:hover { text-decoration: underline; }
+
+/* ---- Edit Form ---- */
+.uv-edit-form {
+  padding: 18px;
+}
+
+.uv-edit-form h4 {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.uv-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.uv-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.uv-form-field--full {
+  grid-column: 1 / -1;
+}
+
+.uv-form-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.uv-required {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.uv-form-field input,
+.uv-form-field select {
+  padding: 9px 12px;
+  border: 1.5px solid #dde1e7;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1a1a2e;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.uv-form-field input:focus,
+.uv-form-field select:focus {
+  border-color: #0f3460;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+}
+
+.uv-form-field input::placeholder {
+  color: #aaa;
+}
+
+/* ---------- Form Actions ---------- */
+.uv-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Card Footer ---------- */
+.uv-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.uv-btn-toggle {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: #0f3460;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+
+.uv-btn-toggle:hover { color: #533483; }
+
+/* ---------- Buttons ---------- */
+.uv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.uv-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.uv-btn:not(:disabled):hover  { transform: translateY(-1px); }
+.uv-btn:not(:disabled):active { transform: translateY(0); }
+
+.uv-btn--primary {
+  background: linear-gradient(135deg, #0f3460, #533483);
+  color: #fff;
+}
+.uv-btn--primary:not(:disabled):hover {
+  background: linear-gradient(135deg, #0d2d56, #442b6e);
+}
+
+.uv-btn--secondary {
+  background: #f1f3f5;
+  color: #444;
+}
+.uv-btn--secondary:hover { background: #e2e5e9; }
+
+.uv-btn--edit {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.uv-btn--edit:not(:disabled):hover { background: #ddd6fe; }
+
+/* ---------- Spinner ---------- */
+.uv-btn-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: uv-spin 0.7s linear infinite;
+}
+
+@keyframes uv-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Loading ---------- */
+.uv-spinner-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 16px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.uv-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #0f3460;
+  border-radius: 50%;
+  animation: uv-spin 0.8s linear infinite;
+}
+
+/* =====================
+   RESPONSIVE BREAKPOINTS
+   ===================== */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .uv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .uv-header,
+  .uv-scroll {
+    padding: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .uv-page {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .uv-container {
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+  }
+
+  .uv-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .uv-header {
+    padding: 16px;
+  }
+
+  .uv-header-text h2 {
+    font-size: 1.2rem;
+  }
+
+  .uv-scroll {
+    padding: 16px;
+    max-height: none;
+  }
+
+  .uv-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uv-form-field--full {
+    grid-column: auto;
+  }
+
+  .uv-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .uv-btn-toggle {
+    text-align: center;
+  }
+
+  .uv-btn--edit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .uv-form-actions {
+    flex-direction: column;
+  }
+
+  .uv-form-actions .uv-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .uv-card-header {
+    flex-wrap: wrap;
+  }
+
+  .uv-badge {
+    width: 100%;
+    text-align: center;
+  }
+
+  .uv-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uv-detail--full {
+    grid-column: auto;
+  }
+}

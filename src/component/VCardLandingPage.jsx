@@ -23,8 +23,22 @@ const VCardLandingPage = () => {
   const handleRegister = () => {
     navigate('/register');
   };
+   const handleDashboard = () => {
+    navigate('/dashboard');
+  };
 
+  const handleaddform = (id) => {
+  if (id === "edit-profile") {
+    navigate("/dashboard/edit-profile");
+  }
+  const handleaddform = (id) => {
+  if (id === "edit-profile") {
+    navigate("/dashboard/edit-profile");
+  }
 
+};
+
+};
   return (
     <div className="vcard-landing">
       {/* Render NavigationMenu with props */}
@@ -32,7 +46,8 @@ const VCardLandingPage = () => {
         scrollToSection={scrollToSection}
         handleLogin={handleLogin}
         handleRegister={handleRegister}
-        setMobileMenuOpen={setMobileMenuOpen}
+        handleDashboard={handleDashboard}
+        // handleaddform={handleaddform}
       />
 
       {/* HERO SECTION */}
@@ -110,10 +125,12 @@ const VCardLandingPage = () => {
                 The modern way to share your professional identity.
               </p>
               <div className="social-links">
-                <a href="#" className="social-link">🐦</a>
-                <a href="#" className="social-link">📘</a>
-                <a href="#" className="social-link">📷</a>
-                <a href="#" className="social-link">💼</a>
+                <a href="#" className="social-link"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" className="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" className="social-link">
+ 
+<i class="fa-brands fa-square-x-twitter"></i></a>
+                <a href="#" className="social-link"><i class="fa-brands fa-telegram"></i></a>
               </div>
             </div>
             Product links

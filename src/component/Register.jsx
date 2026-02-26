@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-
-
 export default function RegisterPage() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -12,10 +10,13 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
   const goHome = () => {
     navigate("/");
+  };
+  const login = () => {
+    navigate("/login");
   };
 
   const handleRegister = async (e) => {
@@ -24,7 +25,7 @@ export default function RegisterPage() {
     setError("");
 
     try {
-      const response = await fetch("https://api.example.com/auth/register", {
+      const response = await fetch("http://localhost:5000/api/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -70,7 +71,6 @@ export default function RegisterPage() {
   }
 
   return (
-    
     <div className="min-h-screen bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
         <div className="text-center mb-8">
@@ -79,7 +79,6 @@ export default function RegisterPage() {
           </h1>
           <p className="text-gray-600">Sign up to get started</p>
         </div>
-
         <form onSubmit={handleRegister} className="space-y-6">
           <div>
             <label
@@ -140,7 +139,8 @@ export default function RegisterPage() {
               className="block text-sm font-medium text-gray-700 mb-2"
             >
               Account Type
-            </label><br />
+            </label>
+            <br />
             <select
               id="role"
               value={role}
@@ -190,23 +190,26 @@ export default function RegisterPage() {
             {loading ? "Creating account..." : "Register"}
           </button>
         </form>
-
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-600">
             Already have an account?{" "}
-            <a href="#" className="text-purple-600 hover:text-purple-700">
+            <span
+              onClick={login}
+              className="text-purple-600 hover:text-purple-700 cursor-pointer"
+            >
               Login
-            </a>
-          </p>
-        </div> <br />
-        <span>
-         <button
-          onClick={goHome}
-          className="text-sm text-purple-600 hover:text-purple-700 mt-4"
-          >
-          ← Back
-        </button>
             </span>
+          </p>
+        </div>{" "}
+        <br />
+        <span>
+          <button
+            onClick={goHome}
+            className="text-sm text-purple-600 hover:text-purple-700 mt-4"
+          >
+            ← Home
+          </button>
+        </span>
       </div>
     </div>
   );
