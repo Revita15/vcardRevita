@@ -88,7 +88,7 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
       submenu: [
         { id: 'add-admin', label: 'Add Admin' },
         { id: 'update-admin', label: 'Update Admin' },
-        { id: 'deactivate-admin', label: 'Deactivate Admin' }
+        // { id: 'deactivate-admin', label: 'Deactivate Admin' }
       ]
     },
     {
