@@ -5,10 +5,10 @@ import "./YourVCards.css";
 const YourVCards = ({ onBack }) => {
   const [vcards, setVcards] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedCard, setSelectedCard] = useState(null);
+  const [selectedCardId, setSelectedCardId] = useState(null); // ✅ store ID, not object
   const [showPreview, setShowPreview] = useState(false);
   const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-  
+
   useEffect(() => {
     fetchVCards();
   }, []);
@@ -16,19 +16,15 @@ const YourVCards = ({ onBack }) => {
   const fetchVCards = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/vcard/my`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("authToken")}`,
-            "Content-Type": "application/json",
-          },
+      const response = await fetch(`${API_BASE_URL}/api/vcard/my`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          "Content-Type": "application/json",
         },
-      );
+      });
 
       if (response.ok) {
         const data = await response.json();
-        console.log('VCards response:', data);
         setVcards(data.cards || []);
       }
     } catch (error) {
@@ -38,11 +34,13 @@ const YourVCards = ({ onBack }) => {
     }
   };
 
+  // ✅ Derive selectedCard from vcards array — always up to date
+  const selectedCard = vcards.find((c) => c._id === selectedCardId) || null;
+
   const handleBack = () => {
     if (onBack) {
       onBack();
     } else {
-      // Default navigation to dashboard
       window.location.href = "/dashboard";
     }
   };
@@ -72,75 +70,66 @@ const YourVCards = ({ onBack }) => {
 
   const handleDownload = async (card) => {
     try {
-      // Try to download VCard from backend
       const response = await fetch(
         `${API_BASE_URL}/api/vcard/${card._id}/download`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
           },
-        },
+        }
       );
 
       if (!response.ok) {
-        // If backend endpoint doesn't exist, create VCard locally
-        console.warn("Backend download endpoint not available, creating VCard locally");
         downloadVCardLocally(card);
         return;
       }
 
       const blob = await response.blob();
-      
-      // Check if response is actually a file
+
       if (!blob || blob.size === 0) {
-        console.warn("Empty response from server, creating VCard locally");
         downloadVCardLocally(card);
         return;
       }
 
-      // Download the VCard file
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${card.businessName || 'vcard'}-${Date.now()}.vcf`;
+      link.download = `${card.businessName || "vcard"}-${Date.now()}.vcf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-      
+
       alert("VCard downloaded successfully!");
     } catch (error) {
       console.error("Error downloading VCard:", error);
-      // Fallback to local VCard generation
       downloadVCardLocally(card);
     }
   };
 
   const downloadVCardLocally = (card) => {
     try {
-      // Create VCard in vCard format (RFC 5322)
       const vCardContent = `BEGIN:VCARD
 VERSION:3.0
 FN:${card.fullName || card.businessName}
 ORG:${card.businessName}
-TITLE:${card.designation || ''}
-TEL:${card.contactNumber || ''}
-EMAIL:${card.email || ''}
-URL:${card.website || ''}
-NOTE:${card.businessCategory || ''}
+TITLE:${card.designation || ""}
+TEL:${card.contactNumber || ""}
+EMAIL:${card.email || ""}
+URL:${card.website || ""}
+NOTE:${card.businessCategory || ""}
 END:VCARD`;
 
-      // Create blob and download
-      const blob = new Blob([vCardContent], { type: 'text/vcard' });
+      const blob = new Blob([vCardContent], { type: "text/vcard" });
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${card.businessName || 'vcard'}-${Date.now()}.vcf`;
+      link.download = `${card.businessName || "vcard"}-${Date.now()}.vcf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-      
+
       alert("VCard downloaded successfully!");
     } catch (error) {
       console.error("Error creating VCard:", error);
@@ -154,15 +143,12 @@ END:VCARD`;
     }
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/vcard/${cardId}`,
-        {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("authToken")}`,
-          },
+      const response = await fetch(`${API_BASE_URL}/api/vcard/${cardId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
         },
-      );
+      });
 
       if (response.ok) {
         setVcards(vcards.filter((card) => card._id !== cardId));
@@ -175,8 +161,17 @@ END:VCARD`;
   };
 
   const handlePreview = (card) => {
-    setSelectedCard(card);
+    setSelectedCardId(card._id);
     setShowPreview(true);
+  };
+
+  // ✅ Updates vcards array in place — selectedCard auto-updates since it's derived
+  const handleLikeUpdate = (cardId, liked, likesCount) => {
+    setVcards((prev) =>
+      prev.map((card) =>
+        card._id === cardId ? { ...card, liked, likesCount } : card
+      )
+    );
   };
 
   if (isLoading) {
@@ -214,12 +209,6 @@ END:VCARD`;
               <div className="empty-icon">📭</div>
               <h3>No VCards Yet</h3>
               <p>Create your first digital business card to get started!</p>
-              {/* <button
-                className="btn-primary"
-                onClick={() => navigate("/create-vcard")}
-              >
-                + Create VCard
-              </button> */}
             </div>
           ) : (
             <div className="vcards-grid">
@@ -236,8 +225,8 @@ END:VCARD`;
                         card.theme === "dark"
                           ? "#1a1a1a"
                           : card.theme === "color"
-                            ? card.primaryColor
-                            : "#ffffff",
+                          ? card.primaryColor
+                          : "#ffffff",
                       color:
                         card.theme === "dark" || card.theme === "color"
                           ? "#ffffff"
@@ -270,8 +259,11 @@ END:VCARD`;
 
                     <div className="vcard-stats">
                       <div className="stat">
-                        <span className="stat-value">{card.views || 0}</span>
-                        <span className="stat-label">Views</span>
+                        {/* ✅ likesCount always reflects latest state */}
+                        <span className="stat-value">{card.likesCount || 0}</span>
+                        <span className="stat-label">
+                          {card.liked ? "❤️" : ""} <>Likes❤️</>
+                        </span>
                       </div>
                       <div className="stat">
                         <span className="stat-value">{card.shares || 0}</span>
@@ -335,11 +327,13 @@ END:VCARD`;
 
       {showPreview && selectedCard && (
         <VCardPreview
+          key={selectedCard._id}  // ✅ forces full remount → useState re-initializes with latest liked/likesCount
           data={selectedCard}
           onClose={() => {
             setShowPreview(false);
-            setSelectedCard(null);
+            setSelectedCardId(null);
           }}
+          onLikeUpdate={handleLikeUpdate}
         />
       )}
     </div>

@@ -1,0 +1,387 @@
+/* ============================================================================
+   DASHBOARD-LAYOUT-ANIMATIONS.CSS
+   Animations for Dashboard.jsx layout only.
+   ✅ Covers: sidebar, page header, content area, form transitions, mobile toggle
+   ❌ Does NOT touch: search section, vcard grid, vcard modal, result cards
+   Load this AFTER Dashboard.css
+   ============================================================================ */
+
+/* ══════════════════════════════════════════════════════════════════
+   CUSTOM PROPERTIES
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --da-ease-spring : cubic-bezier(0.34, 1.56, 0.64, 1);
+  --da-ease-smooth : cubic-bezier(0.4, 0, 0.2, 1);
+  --da-ease-out    : cubic-bezier(0, 0, 0.2, 1);
+  --da-dur-xs  : 120ms;
+  --da-dur-sm  : 220ms;
+  --da-dur-md  : 380ms;
+  --da-dur-lg  : 520ms;
+  --da-dur-xl  : 700ms;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   KEYFRAMES
+   ══════════════════════════════════════════════════════════════════ */
+
+@keyframes da-fadeSlideLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes da-fadeSlideRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes da-fadeSlideDown {
+  from { opacity: 0; transform: translateY(-18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes da-fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes da-popIn {
+  0%   { opacity: 0; transform: scale(0.82); }
+  70%  { opacity: 1; transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes da-scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes da-formEnter {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes da-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes da-pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(59,130,246,0); }
+}
+
+@keyframes da-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   1. SIDEBAR ENTRANCE
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Desktop: slide in from left on load */
+.sidebar {
+  animation: da-fadeSlideLeft var(--da-dur-lg) var(--da-ease-out) 0ms both;
+  will-change: transform, opacity;
+}
+
+/* Mobile: slide in only when .active is added by JS */
+@media (max-width: 768px) {
+  .sidebar {
+    animation: none; /* no auto-play — JS toggles .active */
+    transition: transform 0.32s var(--da-ease-smooth) !important;
+  }
+  .sidebar.active {
+    animation: da-fadeSlideLeft 300ms var(--da-ease-out) both;
+  }
+}
+
+/* ── Sidebar overlay fade ── */
+.sidebar-overlay {
+  transition: opacity 0.28s var(--da-ease-smooth) !important;
+}
+.sidebar-overlay.active {
+  animation: none; /* opacity driven by transition above */
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   2. PROFILE SECTION (inside sidebar)
+   ══════════════════════════════════════════════════════════════════ */
+
+.profile-section {
+  animation: da-fadeSlideDown var(--da-dur-md) var(--da-ease-out) 120ms both;
+}
+
+/* Avatar pulse on hover */
+.profile-avatar {
+  transition:
+    transform  var(--da-dur-sm) var(--da-ease-spring),
+    box-shadow var(--da-dur-sm) var(--da-ease-smooth) !important;
+}
+.profile-avatar:hover {
+  transform: scale(1.08) !important;
+}
+
+/* Profile name / email / role stagger in */
+.profile-name  { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) 200ms both; }
+.profile-email { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) 260ms both; }
+.profile-role  { animation: da-popIn         var(--da-dur-sm) var(--da-ease-spring) 320ms both; }
+
+/* ══════════════════════════════════════════════════════════════════
+   3. SIDEBAR SECTIONS & MENU ITEMS
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Section titles stagger down */
+.sidebar-section:nth-child(1) .section-title { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) 260ms both; }
+.sidebar-section:nth-child(2) .section-title { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) 310ms both; }
+.sidebar-section:nth-child(3) .section-title { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) 360ms both; }
+.sidebar-section:nth-child(4) .section-title { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) 410ms both; }
+
+/* Menu items stagger in from left */
+.sidebar-section:nth-child(1) .menu-item:nth-child(1) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 280ms both; }
+.sidebar-section:nth-child(1) .menu-item:nth-child(2) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 320ms both; }
+.sidebar-section:nth-child(1) .menu-item:nth-child(3) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 360ms both; }
+.sidebar-section:nth-child(1) .menu-item:nth-child(4) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 400ms both; }
+.sidebar-section:nth-child(2) .menu-item:nth-child(1) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 330ms both; }
+.sidebar-section:nth-child(2) .menu-item:nth-child(2) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 370ms both; }
+.sidebar-section:nth-child(2) .menu-item:nth-child(3) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 410ms both; }
+.sidebar-section:nth-child(3) .menu-item:nth-child(1) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 380ms both; }
+.sidebar-section:nth-child(3) .menu-item:nth-child(2) { animation: da-fadeSlideLeft var(--da-dur-sm) var(--da-ease-out) 420ms both; }
+
+/* Menu item hover micro-interaction */
+.menu-item {
+  transition:
+    background  var(--da-dur-xs) var(--da-ease-smooth),
+    transform   var(--da-dur-xs) var(--da-ease-smooth),
+    color       var(--da-dur-xs) var(--da-ease-smooth),
+    box-shadow  var(--da-dur-xs) var(--da-ease-smooth) !important;
+}
+.menu-item:hover {
+  transform: translateX(6px) !important;
+}
+.menu-item.active {
+  animation: da-scaleIn var(--da-dur-sm) var(--da-ease-spring) both;
+}
+
+/* Menu icon subtle scale + rotate on hover */
+.menu-icon {
+  transition: transform var(--da-dur-xs) var(--da-ease-spring) !important;
+  display: inline-flex;
+}
+.menu-item:hover .menu-icon {
+  transform: scale(1.18) rotate(6deg);
+}
+
+/* Expand icon smooth rotation */
+.expand-icon {
+  transition: transform 0.28s var(--da-ease-smooth) !important;
+}
+.expand-icon.expanded {
+  transform: rotate(180deg) !important;
+}
+
+/* ── Submenu slide open ── */
+.submenu {
+  transition: max-height 0.32s var(--da-ease-smooth) !important;
+  overflow: hidden;
+}
+.submenu.active {
+  max-height: 500px !important;
+}
+
+.submenu-item {
+  transition:
+    background     var(--da-dur-xs) var(--da-ease-smooth),
+    color          var(--da-dur-xs) var(--da-ease-smooth),
+    padding-left   var(--da-dur-xs) var(--da-ease-smooth),
+    border-color   var(--da-dur-xs) var(--da-ease-smooth) !important;
+}
+.submenu-item:hover {
+  transform: none; /* keep flat — translateX already on menu-item */
+}
+
+/* ── Logout button ── */
+.logout-btn {
+  transition:
+    transform   var(--da-dur-sm) var(--da-ease-spring),
+    box-shadow  var(--da-dur-sm) var(--da-ease-smooth),
+    background  var(--da-dur-sm) var(--da-ease-smooth) !important;
+}
+.logout-btn:hover  { transform: translateY(-3px) !important; }
+.logout-btn:active { transform: translateY(1px) scale(0.97) !important; }
+
+/* ══════════════════════════════════════════════════════════════════
+   4. MAIN CONTENT ENTRANCE
+   ══════════════════════════════════════════════════════════════════ */
+
+.main-content {
+  animation: da-fadeSlideRight var(--da-dur-lg) var(--da-ease-out) 60ms both;
+  will-change: transform, opacity;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   5. PAGE HEADER (title + subtitle)
+   ══════════════════════════════════════════════════════════════════ */
+
+.dashboard-page-header {
+  animation: da-fadeSlideDown var(--da-dur-md) var(--da-ease-out) 80ms both;
+}
+
+/* Every time the active form changes the header re-renders —
+   target the children directly so they re-animate on each change */
+.dashboard-page-header .page-title {
+  animation: da-fadeSlideDown var(--da-dur-md) var(--da-ease-out) 40ms both;
+}
+.dashboard-page-header .page-subtitle {
+  animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) 100ms both;
+  color: #64748b;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   6. CONTENT AREA (welcome section wrapper)
+   ══════════════════════════════════════════════════════════════════ */
+
+.content-area {
+  animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 120ms both;
+}
+
+/* Direct children of content-area stagger up */
+.content-area > *:nth-child(1) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 120ms both; }
+.content-area > *:nth-child(2) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 180ms both; }
+.content-area > *:nth-child(3) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 240ms both; }
+.content-area > *:nth-child(n+4) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 300ms both; }
+
+/* ══════════════════════════════════════════════════════════════════
+   7. FORM AREA — animated transition when a form mounts
+   ══════════════════════════════════════════════════════════════════ */
+
+.dashboard-form-area {
+  animation: da-formEnter var(--da-dur-md) var(--da-ease-out) 60ms both;
+  will-change: transform, opacity;
+}
+
+/* Every direct child of the form area (the actual form component root) */
+.dashboard-form-area > * {
+  animation: da-formEnter var(--da-dur-md) var(--da-ease-out) 80ms both;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   8. MOBILE HAMBURGER BUTTON
+   ══════════════════════════════════════════════════════════════════ */
+
+.mobile-menu-toggle {
+  animation: da-popIn var(--da-dur-md) var(--da-ease-spring) 200ms both;
+  transition:
+    transform   var(--da-dur-sm) var(--da-ease-spring),
+    background  var(--da-dur-sm) var(--da-ease-smooth),
+    box-shadow  var(--da-dur-sm) var(--da-ease-smooth) !important;
+}
+.mobile-menu-toggle:hover {
+  transform: scale(1.12) rotate(8deg) !important;
+}
+.mobile-menu-toggle:active {
+  transform: scale(0.92) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   9. API STATUS MESSAGES
+   ══════════════════════════════════════════════════════════════════ */
+
+.api-status {
+  animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) both;
+}
+.api-status.success { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) both; }
+.api-status.error   { animation: da-fadeSlideDown var(--da-dur-sm) var(--da-ease-out) both; }
+
+/* ══════════════════════════════════════════════════════════════════
+   10. WELCOME SECTION (inside content-area)
+   ══════════════════════════════════════════════════════════════════ */
+
+.welcome-section {
+  animation: da-fadeSlideUp var(--da-dur-xl) var(--da-ease-out) 100ms both;
+}
+
+/* Welcome card lift on hover */
+.welcome-card {
+  transition:
+    transform   var(--da-dur-sm) var(--da-ease-spring),
+    box-shadow  var(--da-dur-sm) var(--da-ease-smooth) !important;
+}
+.welcome-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,.18) !important;
+}
+
+/* Hero icon floats */
+.hero-icon {
+  animation: da-heroFloat 3.6s ease-in-out infinite;
+}
+@keyframes da-heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* Hero title / subtitle fade down */
+.hero-title    { animation: da-fadeSlideDown var(--da-dur-lg) var(--da-ease-out) 80ms  both; }
+.hero-subtitle { animation: da-fadeSlideDown var(--da-dur-md) var(--da-ease-out) 160ms both; }
+
+/* Feature cards stagger + hover */
+.features-list .feature-card:nth-child(1) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out)  80ms both; }
+.features-list .feature-card:nth-child(2) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 140ms both; }
+.features-list .feature-card:nth-child(3) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 200ms both; }
+.features-list .feature-card:nth-child(4) { animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 260ms both; }
+.features-list .feature-card:nth-child(n+5){ animation: da-fadeSlideUp var(--da-dur-md) var(--da-ease-out) 300ms both; }
+
+.feature-card {
+  transition:
+    transform   var(--da-dur-sm) var(--da-ease-spring),
+    box-shadow  var(--da-dur-sm) var(--da-ease-smooth),
+    border-color var(--da-dur-sm) var(--da-ease-smooth) !important;
+}
+.feature-card:hover {
+  transform: translateY(-6px) scale(1.01) !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.12) !important;
+}
+
+/* Stat cards stagger + hover */
+.stats-grid .stat-card:nth-child(1) { animation: da-popIn var(--da-dur-md) var(--da-ease-spring)  60ms both; }
+.stats-grid .stat-card:nth-child(2) { animation: da-popIn var(--da-dur-md) var(--da-ease-spring) 120ms both; }
+.stats-grid .stat-card:nth-child(3) { animation: da-popIn var(--da-dur-md) var(--da-ease-spring) 180ms both; }
+.stats-grid .stat-card:nth-child(4) { animation: da-popIn var(--da-dur-md) var(--da-ease-spring) 240ms both; }
+.stats-grid .stat-card:nth-child(n+5){ animation: da-popIn var(--da-dur-md) var(--da-ease-spring) 280ms both; }
+
+.stat-card {
+  transition:
+    transform   var(--da-dur-sm) var(--da-ease-spring),
+    box-shadow  var(--da-dur-sm) var(--da-ease-smooth) !important;
+}
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  box-shadow: 0 16px 32px rgba(0,0,0,.12) !important;
+}
+
+/* Stat icon pulse glow on card hover */
+.stat-card:hover .stat-icon {
+  animation: da-pulseGlow 1.2s var(--da-ease-smooth) infinite;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   11. LOADING SPINNER
+   ══════════════════════════════════════════════════════════════════ */
+
+.dashboard-loading {
+  animation: da-scaleIn var(--da-dur-md) var(--da-ease-out) both;
+}
+.dashboard-loading .spinner {
+  animation: da-spin 0.8s linear infinite !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   12. FOCUS / ACCESSIBILITY
+   ══════════════════════════════════════════════════════════════════ */
+
+.menu-item:focus-visible,
+.logout-btn:focus-visible,
+.mobile-menu-toggle:focus-visible {
+  outline: 2.5px solid #3b82f6 !important;
+  outline-offset: 3px !important;
+}

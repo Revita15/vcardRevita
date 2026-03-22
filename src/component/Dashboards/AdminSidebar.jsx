@@ -45,22 +45,10 @@ class APIService {
       }, 400);
     });
   }
-
-  async fetchSubmenuData(submenuId) {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({
-          submenuId: submenuId,
-          content: `${submenuId.replace(/-/g, ' ')} loaded successfully`,
-          timestamp: new Date().toLocaleTimeString()
-        });
-      }, 250);
-    });
-  }
 }
 
-// ✅ FIXED: Added onSubmenuChange prop
 const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuChange = null }) => {
+
   const [expandedMenus, setExpandedMenus] = useState({});
   const [activeMenu, setActiveMenu] = useState('dashboard');
 
@@ -77,7 +65,6 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
       id: 'dashboard',
       label: 'Dashboard',
       icon: '📊',
-      badge: { text: 'NEW', type: 'new' },
       expandable: false
     },
     {
@@ -87,8 +74,7 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
       expandable: true,
       submenu: [
         { id: 'add-admin', label: 'Add Admin' },
-        { id: 'update-admin', label: 'Update Admin' },
-        // { id: 'deactivate-admin', label: 'Deactivate Admin' }
+        { id: 'update-admin', label: 'Update Admin' }
       ]
     },
     {
@@ -98,7 +84,6 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
       expandable: true,
       submenu: [
         { id: 'add-vendor', label: 'Add Vendor' },
-        { id: 'update-vendor', label: 'Update Vendor' },
         { id: 'deactivate-vendor', label: 'Deactivate Vendor' }
       ]
     },
@@ -109,9 +94,7 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
       expandable: true,
       submenu: [
         { id: 'add-customer', label: 'Add Customer' },
-        { id: 'update-customer', label: 'Update Customer' },
         { id: 'deactivate-customer', label: 'Deactivate Customer' }
-
       ]
     },
     {
@@ -134,71 +117,79 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
     }));
   };
 
-  const handleMenuClick = (menuId, expandable) => {
+  // ✅ FIXED FUNCTION
+  const handleMenuClick = async (menuId, expandable) => {
+
     if (expandable) {
       toggleSubmenu(menuId);
-    } else {
-      setActiveMenu(menuId);
-      loadMenuContent(menuId);
-      if (onClose && window.innerWidth <= 768) {
-        onClose();
-      }
+      return;
     }
-  };
 
-  const loadMenuContent = async (menuId) => {
-    try {
-      const data = await apiService.fetchMenuData(menuId);
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('menuLoaded', {
-          detail: data
-        }));
-      }
-    } catch (error) {
-      console.error('Error loading menu:', error);
-    }
-  };
+    setActiveMenu(menuId);
 
-  // ✅ FIXED: now calls onSubmenuChange directly — no window event needed
-  const handleSubmenuClick = async (submenuId) => {
-    console.log('🔥 Admin submenu clicked:', submenuId);
-
-    try {
-      setActiveMenu(submenuId);
-
-      // ✅ Call Dashboard's handler directly
+    // ✅ IMPORTANT: Show WelcomeSection when Dashboard clicked
+    if (menuId === "dashboard") {
       if (onSubmenuChange) {
-        onSubmenuChange(submenuId);
+        onSubmenuChange(null);
       }
-
-      if (onClose && window.innerWidth <= 768) {
-        onClose();
+    } else {
+      if (onSubmenuChange) {
+        onSubmenuChange(menuId);
       }
+    }
 
+    // Optional API load
+    try {
+      await apiService.fetchMenuData(menuId);
     } catch (error) {
-      console.error('Error loading submenu:', error);
+      console.error(error);
+    }
+
+    if (onClose && window.innerWidth <= 768) {
+      onClose();
     }
   };
 
-  const MenuItem = ({ item, isActive }) => (
+  const handleSubmenuClick = (submenuId) => {
+
+    setActiveMenu(submenuId);
+
+    if (onSubmenuChange) {
+      onSubmenuChange(submenuId);
+    }
+
+    if (onClose && window.innerWidth <= 768) {
+      onClose();
+    }
+  };
+
+  const MenuItem = ({ item }) => (
     <div
-      className={`menu-item ${isActive ? 'active' : ''} ${item.expandable ? 'expandable' : ''}`}
+      className={`menu-item ${activeMenu === item.id ? 'active' : ''} ${item.expandable ? 'expandable' : ''}`}
       onClick={() => handleMenuClick(item.id, item.expandable)}
     >
       <div className="menu-icon">{item.icon}</div>
+
       <div className="menu-label">
         {item.label}
-        {item.badge && <span className={`badge badge-${item.badge.type}`}>{item.badge.text}</span>}
+        {item.badge && (
+          <span className={`badge badge-${item.badge.type}`}>
+            {item.badge.text}
+          </span>
+        )}
       </div>
+
       {item.expandable && (
-        <div className={`expand-icon ${expandedMenus[item.id] ? 'expanded' : ''}`}>▼</div>
+        <div className={`expand-icon ${expandedMenus[item.id] ? 'expanded' : ''}`}>
+          ▼
+        </div>
       )}
     </div>
   );
 
   const Submenu = ({ items, menuId }) => (
     <div className={`submenu ${expandedMenus[menuId] ? 'active' : ''}`}>
-      {items && items.map(item => (
+      {items.map(item => (
         <div
           key={item.id}
           className="submenu-item"
@@ -215,6 +206,7 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
 
   return (
     <aside className={`sidebar ${isActive ? 'active' : ''}`}>
+
       <div className="profile-section">
         <div className="profile-info">
           <h3 className="profile-name">{userData.name}</h3>
@@ -226,11 +218,9 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
       <div className="sidebar-section">
         {adminMenuItems.map(item => (
           <div key={item.id}>
-            <MenuItem
-              item={item}
-              isActive={activeMenu === item.id}
-            />
-            {item.expandable && item.submenu && (
+            <MenuItem item={item} />
+
+            {item.expandable && (
               <Submenu
                 items={item.submenu}
                 menuId={item.id}
@@ -252,6 +242,7 @@ const AdminSidebar = ({ user = {}, isActive = false, onClose = null, onSubmenuCh
           Logout
         </button>
       </div>
+
     </aside>
   );
 };

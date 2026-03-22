@@ -20,7 +20,6 @@ const WelcomePage = ({ role }) => {
   const [availableCities, setAvailableCities] = useState([]);
   const [availableCategories, setAvailableCategories] = useState([]);
   const [filteredCities, setFilteredCities] = useState([]);
-  // Store full city-state mapping for cross-filtering
   const [cityStateMap, setCityStateMap] = useState([]);
 
   const [filters, setFilters] = useState({
@@ -91,16 +90,13 @@ const WelcomePage = ({ role }) => {
   const fetchFilterOptions = async () => {
     try {
       const token = localStorage.getItem("authToken");
-      // Fetch all vendors to extract unique states/cities/categories
       const res = await axios.get(`${API_BASE_URL}/api/search`, {
         params: { userType: "vendor" },
         headers: { Authorization: `Bearer ${token}` }
       });
       const allData = res.data.data || [];
-      // Only extract filter options from vendors who have VCards
       const data = allData.filter((item) => hasVCard(item));
 
-      // Build city-state mapping for cross filtering
       const csMap = data
         .filter((d) => d.city)
         .map((d) => ({ city: d.city, state: d.state || "" }));
@@ -186,6 +182,18 @@ const WelcomePage = ({ role }) => {
     fetchDefaultData();
   };
 
+  // ✅ Update liked state in both the list and the open preview
+  const handleLikeUpdate = (cardId, liked, likesCount) => {
+    setSearchResults(prev =>
+      prev.map(card =>
+        card._id === cardId ? { ...card, liked, likesCount } : card
+      )
+    );
+    setSelectedCard(prev =>
+      prev?._id === cardId ? { ...prev, liked, likesCount } : prev
+    );
+  };
+
   // ── Only show vendors who have actually created a VCard ──────────────────
   const hasVCard = (item) => {
     return (
@@ -198,7 +206,6 @@ const WelcomePage = ({ role }) => {
   };
 
   const filterVCardVendors = (data) => {
-    // Only show users/vendors who have created a VCard — applies to all roles
     return data.filter((item) => hasVCard(item));
   };
 
@@ -228,13 +235,6 @@ const WelcomePage = ({ role }) => {
       >
         {/* ── Image / Avatar ── */}
         <div className="vl-img-col">
-          {/* {item.profileImage || item.avatar ? (
-            <img src={item.profileImage || item.avatar} alt={name} className="vl-img" />
-          ) : (
-            <div className="vl-avatar">
-              <span>{initials}</span>
-            </div>
-          )} */}
           {verified && (
             <div className="vl-verified-pill">
               <svg width="8" height="8" viewBox="0 0 24 24" fill="none">
@@ -387,7 +387,6 @@ const WelcomePage = ({ role }) => {
           <div className="filters-panel-enhanced">
             <div className="vl-filters-grid">
 
-              {/* State — auto-populated from DB */}
               <div className="vl-filter-group">
                 <label className="vl-filter-label">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -403,7 +402,6 @@ const WelcomePage = ({ role }) => {
                 </select>
               </div>
 
-              {/* City — filtered by selected state */}
               <div className="vl-filter-group">
                 <label className="vl-filter-label">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -420,7 +418,6 @@ const WelcomePage = ({ role }) => {
                 </select>
               </div>
 
-              {/* Category — auto-populated from DB */}
               <div className="vl-filter-group">
                 <label className="vl-filter-label">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -439,7 +436,6 @@ const WelcomePage = ({ role }) => {
                 </select>
               </div>
 
-              {/* Budget */}
               <div className="vl-filter-group">
                 <label className="vl-filter-label">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -517,7 +513,6 @@ const WelcomePage = ({ role }) => {
               )}
             </div>
 
-            {/* JustDial-style vendor list */}
             <div className="vl-list">
               {searchResults.map((item, index) => (
                 <VendorRow key={index} item={item} index={index} />
@@ -552,7 +547,11 @@ const WelcomePage = ({ role }) => {
 
       {/* ── VCard Preview Modal ── */}
       {selectedCard && (
-        <VCardPreview data={selectedCard} onClose={() => setSelectedCard(null)} />
+        <VCardPreview
+          data={selectedCard}
+          onClose={() => setSelectedCard(null)}
+          onLikeUpdate={handleLikeUpdate}
+        />
       )}
     </div>
   );

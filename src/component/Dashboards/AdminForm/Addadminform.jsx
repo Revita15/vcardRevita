@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import './FormStyles.css';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 const AddAdminForm = ({ onCancel }) => {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     phoneNumber: '',
     role: 'sub-admin',
-    department: '',
     permissions: {
       manageAdmins: false,
       manageVendors: false,
@@ -24,7 +25,7 @@ const AddAdminForm = ({ onCancel }) => {
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    
+
     if (name.startsWith('permissions.')) {
       const permissionName = name.split('.')[1];
       setFormData(prev => ({
@@ -44,8 +45,7 @@ const AddAdminForm = ({ onCancel }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Validation
+
     if (formData.password !== formData.confirmPassword) {
       setMessage({ type: 'error', text: 'Passwords do not match!' });
       return;
@@ -60,7 +60,7 @@ const AddAdminForm = ({ onCancel }) => {
     setMessage({ type: '', text: '' });
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/admin/users', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/admin/users`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
@@ -70,7 +70,7 @@ const AddAdminForm = ({ onCancel }) => {
           username: formData.fullName.split(' ')[0] || formData.email.split('@')[0],
           email: formData.email,
           contact: formData.phoneNumber,
-          role: formData.role === 'sub-admin' ? 'admin' : formData.role,
+          role: formData.role,       // ✅ sends "admin" or "sub-admin" directly
           password: formData.password
         })
       });
@@ -78,16 +78,14 @@ const AddAdminForm = ({ onCancel }) => {
       const result = await response.json();
 
       if (response.ok) {
-        setMessage({ type: 'success', text: 'Sub-admin added successfully!' });
-        
-        // Reset form after 2 seconds
+        setMessage({ type: 'success', text: `${formData.role === 'admin' ? 'Admin' : 'Sub-Admin'} added successfully!` });
+
         setTimeout(() => {
           setFormData({
             fullName: '',
             email: '',
             phoneNumber: '',
             role: 'sub-admin',
-            department: '',
             permissions: {
               manageAdmins: false,
               manageVendors: false,
@@ -101,7 +99,7 @@ const AddAdminForm = ({ onCancel }) => {
           setMessage({ type: '', text: '' });
         }, 2000);
       } else {
-        setMessage({ type: 'error', text: result.message || 'Failed to add sub-admin' });
+        setMessage({ type: 'error', text: result.message || 'Failed to add user.' });
       }
     } catch (error) {
       setMessage({ type: 'error', text: 'Network error. Please try again.' });
@@ -110,18 +108,12 @@ const AddAdminForm = ({ onCancel }) => {
     }
   };
 
-  const handleCancel = () => {
-    if (onCancel) {
-      onCancel();
-    }
-  };
-
   return (
     <div className="form-page-container">
       <div className="form-container animate-fade-in">
         <div className="form-header">
-          <h2>👨‍💼 Add Sub-Admin</h2>
-          <p>Create a new sub-admin account</p>
+          <h2>👨‍💼 Add Admin / Sub-Admin</h2>
+          <p>Create a new admin account with the appropriate role</p>
         </div>
 
         {message.text && (
@@ -132,10 +124,11 @@ const AddAdminForm = ({ onCancel }) => {
 
         <div className="form-scroll-container">
           <form onSubmit={handleSubmit}>
-            {/* Personal Information */}
+
+            {/* ── Personal Information ── */}
             <div className="form-section">
               <h3 className="section-title">👤 Personal Information</h3>
-              
+
               <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="fullName">Full Name <span className="required">*</span></label>
@@ -179,25 +172,7 @@ const AddAdminForm = ({ onCancel }) => {
                   />
                 </div>
 
-                <div className="form-group">
-                  <label htmlFor="department">Department</label>
-                  <input
-                    type="text"
-                    id="department"
-                    name="department"
-                    value={formData.department}
-                    onChange={handleChange}
-                    placeholder="e.g., Operations, Support"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Role & Permissions
-            <div className="form-section">
-              <h3 className="section-title">🔐 Role & Permissions</h3>
-              
-              <div className="form-row">
+                {/* ── Role Dropdown (replaces Department) ── */}
                 <div className="form-group">
                   <label htmlFor="role">Role <span className="required">*</span></label>
                   <select
@@ -207,70 +182,17 @@ const AddAdminForm = ({ onCancel }) => {
                     onChange={handleChange}
                     required
                   >
-                    <option value="sub-admin">Sub Admin</option>
-                    <option value="moderator">Moderator</option>
-                    <option value="support">Support Admin</option>
+                    <option value="sub-admin">Sub-Admin</option>
+                    <option value="admin">Admin</option>
                   </select>
                 </div>
               </div>
+            </div>
 
-              <div className="permissions-grid">
-                <label className="permission-item">
-                  <input
-                    type="checkbox"
-                    name="permissions.manageAdmins"
-                    checked={formData.permissions.manageAdmins}
-                    onChange={handleChange}
-                  />
-                  <span>Manage Admins</span>
-                </label>
-
-                <label className="permission-item">
-                  <input
-                    type="checkbox"
-                    name="permissions.manageVendors"
-                    checked={formData.permissions.manageVendors}
-                    onChange={handleChange}
-                  />
-                  <span>Manage Vendors</span>
-                </label>
-
-                <label className="permission-item">
-                  <input
-                    type="checkbox"
-                    name="permissions.manageCustomers"
-                    checked={formData.permissions.manageCustomers}
-                    onChange={handleChange}
-                  />
-                  <span>Manage Customers</span>
-                </label>
-
-                <label className="permission-item">
-                  <input
-                    type="checkbox"
-                    name="permissions.viewReports"
-                    checked={formData.permissions.viewReports}
-                    onChange={handleChange}
-                  />
-                  <span>View Reports</span>
-                </label>
-
-                <label className="permission-item">
-                  <input
-                    type="checkbox"
-                    name="permissions.systemSettings"
-                    checked={formData.permissions.systemSettings}
-                    onChange={handleChange}
-                  />
-                  <span>System Settings</span>
-                </label>
-              </div>
-            </div> */}
-
-            {/* Security */}
+            {/* ── Security ── */}
             <div className="form-section">
               <h3 className="section-title">🔒 Security</h3>
-              
+
               <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="password">Password <span className="required">*</span></label>
@@ -301,22 +223,23 @@ const AddAdminForm = ({ onCancel }) => {
                 </div>
               </div>
             </div>
+
           </form>
         </div>
 
         <div className="form-footer">
-          <button 
-            type="button" 
+          <button
+            type="button"
             className="btn-secondary"
-            onClick={handleCancel}
+            onClick={onCancel}
             disabled={isSubmitting}
           >
             <span className="btn-icon">✕</span>
             Cancel
           </button>
-          
-          <button 
-            type="submit" 
+
+          <button
+            type="submit"
             className="btn-primary"
             disabled={isSubmitting}
             onClick={handleSubmit}
@@ -329,7 +252,7 @@ const AddAdminForm = ({ onCancel }) => {
             ) : (
               <>
                 <span className="btn-icon">✓</span>
-                Add Sub-Admin
+                Add {formData.role === 'admin' ? 'Admin' : 'Sub-Admin'}
               </>
             )}
           </button>

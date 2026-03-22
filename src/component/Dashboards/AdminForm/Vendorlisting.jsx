@@ -139,7 +139,7 @@ const VendorListing = ({ onBack }) => {
                   {/* Expanded Details */}
                   {expandedCards[vendor._id] && (
                     <div className="card-expanded animate-slide-down">
-                      <div className="expanded-section">
+                      {/* <div className="expanded-section">
                         <h4>🏢 Business Details</h4>
                         <div className="activity-info">
                           {vendor.businessTagline && (
@@ -197,7 +197,7 @@ const VendorListing = ({ onBack }) => {
                             </div>
                           )}
                         </div>
-                      </div>
+                      </div> */}
 
                       <div className="expanded-section">
                         <h4>📊 Activity</h4>

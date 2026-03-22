@@ -1,88 +1,27 @@
 import React, { useState } from 'react';
 import './Dashboard.css';
-import EditInfoForm from '../Dashboards/VendorForm/EditProfileForm';
-import DeactivateAccountForm from '../Dashboards/VendorForm/DeactivateAccountForm';
-import CreateVCardForm from './VendorForm/CreateVCardForm';
-import VCardPreview from './VendorForm/VCardPreview';
-import VendorForm from './VendorForm/VendorForms';
-import YourVCards from './VendorForm/YourVCards';
-
-
-// API Service for handling menu data
-class APIService {
-  constructor() {
-    this.baseURL = 'http://localhost:5000/api';
-  }
-
-  async fetchMenuData(menuId) {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        const data = {
-          dashboard: {
-            title: 'Vendor Dashboard',
-            subtitle: 'Manage your store and products',
-            status: 'success'
-          },
-          'my-profile': {
-            title: 'Vendor Profile',
-            subtitle: 'Manage your vendor information',
-            status: 'success'
-          },
-          'products': {
-            title: 'Product Management',
-            subtitle: 'Manage your product catalog',
-            status: 'success'
-          },
-        };
-
-        if (data[menuId]) {
-          resolve(data[menuId]);
-        } else {
-          reject(new Error(`Menu item "${menuId}" not found`));
-        }
-      }, 400);
-    });
-  }
-
-  async fetchSubmenuData(submenuId) {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve({
-          content: `${submenuId.replace(/-/g, ' ')} loaded successfully`,
-          timestamp: new Date().toLocaleTimeString()
-        });
-      }, 250);
-    });
-  }
-}
 
 const VendorSidebar = ({ 
   user = {}, 
   isActive = false, 
   onClose = null,
-  onSubmenuChange
+  onSubmenuChange = null
 }) => {
 
   const [expandedMenus, setExpandedMenus] = useState({});
   const [activeMenu, setActiveMenu] = useState('dashboard');
 
-  const apiService = new APIService();
-
-  // ✅ FIXED: was incorrectly referencing undefined `data.user.*`
-  //           now correctly uses the `user` prop passed from Dashboard
   const userData = {
     name: user.name || 'Vendor User',
     email: user.email || 'vendor@example.com',
     role: user.role || 'Vendor'
   };
 
-  // Vendor-specific menu items
   const vendorMenuItems = [
     {
       id: 'dashboard',
       label: 'Dashboard',
       icon: '📊',
-      badge: { text: 'NEW', type: 'new' },
       expandable: false
     },
     {
@@ -109,7 +48,6 @@ const VendorSidebar = ({
     },
   ];
 
-  // Toggle submenu
   const toggleSubmenu = (menuId) => {
     setExpandedMenus(prev => ({
       ...prev,
@@ -117,90 +55,78 @@ const VendorSidebar = ({
     }));
   };
 
-  // Handle menu item click
+  // ✅ FIXED FUNCTION
   const handleMenuClick = (menuId, expandable) => {
+
     if (expandable) {
       toggleSubmenu(menuId);
-    } else {
-      setActiveMenu(menuId);
+      return;
+    }
+
+    setActiveMenu(menuId);
+
+    // ✅ IMPORTANT: Dashboard click → show WelcomeSection
+    if (menuId === "dashboard") {
 
       if (onSubmenuChange) {
-        onSubmenuChange(menuId);
+        onSubmenuChange(null);
       }
-
-      window.dispatchEvent(
-        new CustomEvent('submenuLoaded', {
-          detail: { submenuId: menuId }
-        })
-      );
-
-      loadMenuContent(menuId);
-
-      if (onClose && window.innerWidth <= 768) {
-        onClose();
-      }
-    }
-  };
-
-  // Load menu content via API
-  const loadMenuContent = async (menuId) => {
-    try {
-      const data = await apiService.fetchMenuData(menuId);
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('menuLoaded', {
-          detail: data
-        }));
-      }
-    } catch (error) {
-      console.error('Error loading menu:', error);
-    }
-  };
-
-  // Handle submenu item click
-  const handleSubmenuClick = async (submenuId) => {
-    try {
-      if (onSubmenuChange) {
-        onSubmenuChange(submenuId);
-      }
-
-      await apiService.fetchSubmenuData(submenuId);
-
-      window.dispatchEvent(
-        new CustomEvent('submenuLoaded', {
-          detail: { submenuId: submenuId }
-        })
-      );
 
       if (onClose && window.innerWidth <= 768) {
         onClose();
       }
 
-    } catch (error) {
-      console.error('Error loading submenu:', error);
+      return;
+    }
+
+    // ✅ Other menu click → send menuId
+    if (onSubmenuChange) {
+      onSubmenuChange(menuId);
+    }
+
+    if (onClose && window.innerWidth <= 768) {
+      onClose();
     }
   };
 
-  // Menu Item Component
+  const handleSubmenuClick = (submenuId) => {
+
+    if (onSubmenuChange) {
+      onSubmenuChange(submenuId);
+    }
+
+    if (onClose && window.innerWidth <= 768) {
+      onClose();
+    }
+  };
+
   const MenuItem = ({ item, isActive }) => (
     <div
       className={`menu-item ${isActive ? 'active' : ''} ${item.expandable ? 'expandable' : ''}`}
       onClick={() => handleMenuClick(item.id, item.expandable)}
     >
       <div className="menu-icon">{item.icon}</div>
+
       <div className="menu-label">
         {item.label}
-        {item.badge && <span className={`badge badge-${item.badge.type}`}>{item.badge.text}</span>}
+        {item.badge && (
+          <span className={`badge badge-${item.badge.type}`}>
+            {item.badge.text}
+          </span>
+        )}
       </div>
+
       {item.expandable && (
-        <div className={`expand-icon ${expandedMenus[item.id] ? 'expanded' : ''}`}>▼</div>
+        <div className={`expand-icon ${expandedMenus[item.id] ? 'expanded' : ''}`}>
+          ▼
+        </div>
       )}
     </div>
   );
 
-  // Submenu Component
   const Submenu = ({ items, menuId }) => (
     <div className={`submenu ${expandedMenus[menuId] ? 'active' : ''}`}>
-      {items && items.map(item => (
+      {items.map(item => (
         <div
           key={item.id}
           className="submenu-item"
@@ -217,7 +143,8 @@ const VendorSidebar = ({
 
   return (
     <aside className={`sidebar ${isActive ? 'active' : ''}`}>
-      {/* Profile Section */}
+
+      {/* Profile */}
       <div className="profile-section">
         <div className="profile-info">
           <h3 className="profile-name">{userData.name}</h3>
@@ -226,7 +153,7 @@ const VendorSidebar = ({
         </div>
       </div>
 
-      {/* Menu Section */}
+      {/* Menu */}
       <div className="sidebar-section">
         {vendorMenuItems.map(item => (
           <div key={item.id}>
@@ -234,7 +161,8 @@ const VendorSidebar = ({
               item={item}
               isActive={activeMenu === item.id}
             />
-            {item.expandable && item.submenu && (
+
+            {item.expandable && (
               <Submenu
                 items={item.submenu}
                 menuId={item.id}
@@ -244,9 +172,9 @@ const VendorSidebar = ({
         ))}
       </div>
 
-      {/* Logout Button */}
+      {/* Logout */}
       <div className="sidebar-footer">
-        <button 
+        <button
           className="logout-btn"
           onClick={() => {
             localStorage.clear();
@@ -257,6 +185,7 @@ const VendorSidebar = ({
           Logout
         </button>
       </div>
+
     </aside>
   );
 };

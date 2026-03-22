@@ -63,16 +63,16 @@ class APIService {
 // Sidebar Component
 const Sidebar = ({ user = {}, isActive = false, onClose = null }) => {
   const [expandedMenus, setExpandedMenus] = useState({});
-  const [activeMenu, setActiveMenu] = useState('dashboard');
+  const [activeMenu, setActiveMenu] = useState('./Welcomesection');
 
   const apiService = new APIService();
 
   // User data with defaults
   const userData = {
-    name: user.name || 'John Doe',
-    email: user.email || 'john@example.com',
-    avatar: user.avatar || 'JD',
-    role: user.role || 'Admin'
+    name: user.name || '',
+    email: user.email || '',
+    avatar: user.avatar || '',
+    role: user.role || ''
   };
 
   // All menu items structure - Combined into single array
@@ -81,7 +81,7 @@ const Sidebar = ({ user = {}, isActive = false, onClose = null }) => {
       id: 'dashboard',
       label: 'Dashboard',
       icon: '📊',
-      badge: { text: 'NEW', type: 'new' },
+      // badge: { text: 'NEW', type: 'new' },
       expandable: false
     },
     {

@@ -24,7 +24,7 @@ function NavigationMenu({
             <span className="logo-text">VCard</span>
           </div>
 
-          <div className="nav-search hidden md:flex flex-1 mx-4">
+          {/* <div className="nav-search hidden md:flex flex-1 mx-4">
             <input
               type="text"
               placeholder="Search..."
@@ -32,7 +32,7 @@ function NavigationMenu({
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             <button onClick={handleSearch}>Search</button>
-          </div>
+          </div> */}
 
           <div className="nav-actions desktop-menu">
             {localStorage.getItem("authToken") ? (

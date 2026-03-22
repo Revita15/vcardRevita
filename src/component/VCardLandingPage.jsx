@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import NavigationMenu from './NavigationMenu';
-
-
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import NavigationMenu from "./NavigationMenu";
 
 const VCardLandingPage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -11,7 +9,7 @@ const VCardLandingPage = () => {
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
     setMobileMenuOpen(false);
   };
@@ -21,24 +19,19 @@ const VCardLandingPage = () => {
   };
 
   const handleRegister = () => {
-    navigate('/register');
+    navigate("/register");
   };
-   const handleDashboard = () => {
-    navigate('/dashboard');
+  const handleDashboard = () => {
+    navigate("/dashboard");
   };
 
   const handleaddform = (id) => {
-  if (id === "edit-profile") {
-    navigate("/dashboard/edit-profile");
-  }
-  const handleaddform = (id) => {
-  if (id === "edit-profile") {
-    navigate("/dashboard/edit-profile");
-  }
+    if (id === "edit-profile") {
+      navigate("/dashboard/edit-profile");
+    }
+  };
 
-};
-
-};
+  console.log("VCard render"); // see how many times your component renders
   return (
     <div className="vcard-landing">
       {/* Render NavigationMenu with props */}
@@ -47,7 +40,6 @@ const VCardLandingPage = () => {
         handleLogin={handleLogin}
         handleRegister={handleRegister}
         handleDashboard={handleDashboard}
-        // handleaddform={handleaddform}
       />
 
       {/* HERO SECTION */}
@@ -61,16 +53,16 @@ const VCardLandingPage = () => {
                 <span className="gradient-text"> Reimagined</span>
               </h1>
               <p className="hero-description">
-                Create stunning digital business cards in minutes. Share your contact info, 
-                social profiles, and portfolio with a simple tap.
+                Create stunning digital business cards in minutes. Share your
+                contact info, social profiles, and portfolio with a simple tap.
               </p>
               <div className="hero-buttons">
                 <button className="btn-primary-large" onClick={handleRegister}>
-                  Contact Us
+                  Register Now
                 </button>
-                <button className="btn-outline-large">
+                {/* <button className="btn-outline-large">
                   Book Appoinment
-                </button>
+                </button> */}
               </div>
               <div className="hero-stats">
                 <div className="stat">
@@ -94,7 +86,9 @@ const VCardLandingPage = () => {
                   <div className="vcard-preview">
                     <div className="vcard-header-preview">
                       <div className="avatar-preview">V-Card</div>
-                      <h3 className="name-preview">"Say hello the smart way"</h3>
+                      <h3 className="name-preview">
+                        "Say hello the smart way"
+                      </h3>
                       {/* <p className="title-preview">Product Designer</p> */}
                     </div>
                     <div className="vcard-buttons-preview">
@@ -125,37 +119,50 @@ const VCardLandingPage = () => {
                 The modern way to share your professional identity.
               </p>
               <div className="social-links">
-                <a href="#" className="social-link"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#" className="social-link"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" className="social-link">
- 
-<i class="fa-brands fa-square-x-twitter"></i></a>
-                <a href="#" className="social-link"><i class="fa-brands fa-telegram"></i></a>
-              </div>
+  <a href="#" className="social-link">
+    <i className="fa-brands fa-facebook"></i>
+  </a>
+  <a href="#" className="social-link">
+    <i className="fa-brands fa-instagram"></i>
+  </a>
+  <a href="#" className="social-link">
+    <i className="fa-brands fa-square-x-twitter"></i>
+  </a>
+  <a href="#" className="social-link">
+    <i className="fa-brands fa-telegram"></i>
+  </a>
+</div>
             </div>
-            Product links
-            {/* <div className="footer-section">
-              <h4 className="footer-heading">Product</h4>
-              <a href="#" className="footer-link">Features</a>
-              <a href="#" className="footer-link">Pricing</a>
-              <a href="#" className="footer-link">Templates</a>
-              <a href="#" className="footer-link">API</a>
-            </div> */}
-            {/* Company links */}
-            {/* <div className="footer-section">
+            {/* Product links */}
+            <div className="footer-section">
               <h4 className="footer-heading">Company</h4>
+              <a href="#" className="footer-link">Features</a>
               <a href="#" className="footer-link">About Us</a>
-              <a href="#" className="footer-link">Blog</a>
-              <a href="#" className="footer-link">Careers</a>
-              <a href="#" className="footer-link">Contact</a>
-            </div> */}
+              <a href="#" className="footer-link">Our Services</a>
+            </div>
+            {/* Company links */}
+            <div className="footer-section">
+              <h4 className="footer-heading">Support Section</h4>
+              <a href="#" className="footer-link">FAQ</a>
+              <a href="#" className="footer-link">Help Center</a>
+              <a href="#" className="footer-link">Report Issue</a>
+              <a href="#" className="footer-link">Contact Us</a>
+            </div>
             {/* Support links */}
             <div className="footer-section">
-              <h4 className="footer-heading">Support</h4>
-              <a href="#" className="footer-link">Help Center</a>
-              <a href="#" className="footer-link">Privacy Policy</a>
-              <a href="#" className="footer-link">Terms of Service</a>
-              <a href="#" className="footer-link">Status</a>
+              <h4 className="footer-heading">Legal Section</h4>
+              <a href="#" className="footer-link">
+                Cookie Policy
+              </a>
+              <a href="#" className="footer-link">
+                Privacy Policy
+              </a>
+              <a href="#" className="footer-link">
+                Terms of Service
+              </a>
+              <a href="#" className="footer-link">
+                Status
+              </a>
             </div>
           </div>
           <div className="footer-bottom">
@@ -165,6 +172,6 @@ const VCardLandingPage = () => {
       </footer>
     </div>
   );
-}
+};
 
 export default VCardLandingPage;
