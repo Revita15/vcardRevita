@@ -37,16 +37,15 @@ function NavigationMenu({
           <div className="nav-actions desktop-menu">
             {localStorage.getItem("authToken") ? (
               <>
-                <button onClick={handleDashboard} className="btn-primary">
-                  Dashboard
+                 <button onClick={handleDashboard} className="btn-primary">
+                  <span className="btn-label-full">Dashboard</span>
+                  <span className="btn-label-short">Dashboard</span>
                 </button>
 
-                <button
-                  onClick={() => navigate("/logout")}   // ✅ Now it works
-                  className="logout-btn"
-                >
-                  Logout
-                </button>
+                <button onClick={() => navigate("/logout")} className="btn-logout">
+  <span className="btn-label-full">Logout</span>
+  <span className="btn-label-short">Logout</span>
+</button>
               </>
             ) : (
               <>

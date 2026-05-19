@@ -25,6 +25,10 @@ const VCardLandingPage = () => {
     navigate("/dashboard");
   };
 
+  const  handleFeatures= () => {
+    navigate("/features");
+  };
+
   const handleaddform = (id) => {
     if (id === "edit-profile") {
       navigate("/dashboard/edit-profile");
@@ -40,6 +44,7 @@ const VCardLandingPage = () => {
         handleLogin={handleLogin}
         handleRegister={handleRegister}
         handleDashboard={handleDashboard}
+        handleFeatures={handleFeatures}
       />
 
       {/* HERO SECTION */}
@@ -136,7 +141,7 @@ const VCardLandingPage = () => {
             {/* Product links */}
             <div className="footer-section">
               <h4 className="footer-heading">Company</h4>
-              <a href="#" className="footer-link">Features</a>
+              <a onClick={handleFeatures} className="footer-link">Features</a>
               <a href="#" className="footer-link">About Us</a>
               <a href="#" className="footer-link">Our Services</a>
             </div>

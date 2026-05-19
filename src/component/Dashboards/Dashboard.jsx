@@ -1,33 +1,29 @@
 // WelcomePage from "./WelcomePage";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "./AdminSidebar";
 import CustomerSidebar from "./CustomerSidebar";
 import VendorSidebar from "./VendorSidebar";
 
-import AddAdminForm from "./AdminForm/Addadminform";
-import UpdateAdminForm from "./AdminForm/Updateadminform";
-import AdminListing from "./AdminForm/Adminlisting";
-import VendorListing from "./AdminForm/Vendorlisting";
-import CustomerListing from "./AdminForm/Customerlisting";
-import Adminforms from "./AdminForm/Adminforms";
-
-// New extended admin forms
-import AddVendor from "./AdminForm/AddVendor";
-import AddCustomer from "./AdminForm/AddCustomer";
-import UpdateVendor from "./AdminForm/UpdateVendor";
-import UpdateCustomer from "./AdminForm/UpdateCustomer";
-import DeactivateVendor from "./AdminForm/DeactivateVendor";
-import DeactivateCustomer from "./AdminForm/DeactivateCustomer";
-
-import CreateVCardForm from "./VendorForm/CreateVCardForm";
-import YourVCards from "./VendorForm/YourVCards";
-import EditVendorProfileForm from "./VendorForm/EditProfileForm";
-import DeactivateVendorForm from "./VendorForm/DeactivateAccountForm";
-
-import EditProfileForm from "./CustomerForm/EditProfileForm";
-import AddInfoForm from "./CustomerForm/AddInfoForm";
-import DeactivateAccountForm from "./CustomerForm/DeactivateAccountForm";
+const AddAdminForm       = lazy(() => import("./AdminForm/Addadminform"));
+const UpdateAdminForm    = lazy(() => import("./AdminForm/Updateadminform"));
+const AdminListing       = lazy(() => import("./AdminForm/Adminlisting"));
+const VendorListing      = lazy(() => import("./AdminForm/Vendorlisting"));
+const CustomerListing    = lazy(() => import("./AdminForm/Customerlisting"));
+const Adminforms         = lazy(() => import("./AdminForm/Adminforms"));
+const AddVendor          = lazy(() => import("./AdminForm/AddVendor"));
+const AddCustomer        = lazy(() => import("./AdminForm/AddCustomer"));
+const UpdateVendor       = lazy(() => import("./AdminForm/UpdateVendor"));
+const UpdateCustomer     = lazy(() => import("./AdminForm/UpdateCustomer"));
+const DeactivateVendor   = lazy(() => import("./AdminForm/DeactivateVendor"));
+const DeactivateCustomer = lazy(() => import("./AdminForm/DeactivateCustomer"));
+const CreateVCardForm       = lazy(() => import("./VendorForm/CreateVCardForm"));
+const YourVCards            = lazy(() => import("./VendorForm/YourVCards"));
+const EditVendorProfileForm = lazy(() => import("./VendorForm/EditProfileForm"));
+const DeactivateVendorForm  = lazy(() => import("./VendorForm/DeactivateAccountForm"));
+const EditProfileForm       = lazy(() => import("./CustomerForm/EditProfileForm"));
+const AddInfoForm           = lazy(() => import("./CustomerForm/AddInfoForm"));
+const DeactivateAccountForm = lazy(() => import("./CustomerForm/DeactivateAccountForm"));
 
 import "./Dashboard.css";
 import WelcomePage from "./Welcomesection";
@@ -182,7 +178,7 @@ const Dashboard = () => {
 
   // ── Safety guards ──
   if (!token || !role) return null;
-  
+
   // Ensure user has a default value if not loaded yet
   const userData = user || {
     name: localStorage.getItem("username") || "User",
@@ -213,40 +209,40 @@ const Dashboard = () => {
     if (r === "admin") {
       switch (activeForm) {
         // Sub-admin management
-        case "add-admin":          return <AddAdminForm    onCancel={() => setActiveForm(null)} />;
-        case "update-admin":       return <UpdateAdminForm onCancel={() => setActiveForm(null)} />;
+        case "add-admin":          return <Suspense fallback={null}><AddAdminForm    onCancel={() => setActiveForm(null)} /></Suspense>;
+        case "update-admin":       return <Suspense fallback={null}><UpdateAdminForm onCancel={() => setActiveForm(null)} /></Suspense>;
         // Vendor management
-        case "add-vendor":         return <AddVendor          onBack={() => setActiveForm(null)} />;
-        case "update-vendor":      return <UpdateVendor       onBack={() => setActiveForm(null)} />;
-        case "deactivate-vendor":  return <DeactivateVendor   onBack={() => setActiveForm(null)} />;
+        case "add-vendor":         return <Suspense fallback={null}><AddVendor          onBack={() => setActiveForm(null)} /></Suspense>;
+        case "update-vendor":      return <Suspense fallback={null}><UpdateVendor       onBack={() => setActiveForm(null)} /></Suspense>;
+        case "deactivate-vendor":  return <Suspense fallback={null}><DeactivateVendor   onBack={() => setActiveForm(null)} /></Suspense>;
         // Customer management
-        case "add-customer":       return <AddCustomer        onBack={() => setActiveForm(null)} />;
-        case "update-customer":    return <UpdateCustomer     onBack={() => setActiveForm(null)} />;
-        case "deactivate-customer":return <DeactivateCustomer onBack={() => setActiveForm(null)} />;
+        case "add-customer":       return <Suspense fallback={null}><AddCustomer        onBack={() => setActiveForm(null)} /></Suspense>;
+        case "update-customer":    return <Suspense fallback={null}><UpdateCustomer     onBack={() => setActiveForm(null)} /></Suspense>;
+        case "deactivate-customer":return <Suspense fallback={null}><DeactivateCustomer onBack={() => setActiveForm(null)} /></Suspense>;
         // Listings
-        case "admin-listing":      return <AdminListing    onBack={() => setActiveForm(null)} />;
-        case "vendor-listing":     return <VendorListing   onBack={() => setActiveForm(null)} />;
-        case "customer-listing":   return <CustomerListing onBack={() => setActiveForm(null)} />;
-        case "admin-informs":      return <Adminforms      onBack={() => setActiveForm(null)} />;
+        case "admin-listing":      return <Suspense fallback={null}><AdminListing    onBack={() => setActiveForm(null)} /></Suspense>;
+        case "vendor-listing":     return <Suspense fallback={null}><VendorListing   onBack={() => setActiveForm(null)} /></Suspense>;
+        case "customer-listing":   return <Suspense fallback={null}><CustomerListing onBack={() => setActiveForm(null)} /></Suspense>;
+        case "admin-informs":      return <Suspense fallback={null}><Adminforms      onBack={() => setActiveForm(null)} /></Suspense>;
         default: return null;
       }
     }
 
     if (r === "vendor") {
       switch (activeForm) {
-        case "makeVcard":    return <CreateVCardForm       onClose={() => setActiveForm(null)} />;
-        case "yourVcards":   return <YourVCards            onClose={() => setActiveForm(null)} />;
-        case "edit-profile": return <EditVendorProfileForm  onClose={() => setActiveForm(null)} />;
-        case "bank-details": return <DeactivateVendorForm   onClose={() => setActiveForm(null)} />;
+        case "makeVcard":    return <Suspense fallback={null}><CreateVCardForm       onClose={() => setActiveForm(null)} /></Suspense>;
+        case "yourVcards":   return <Suspense fallback={null}><YourVCards            onClose={() => setActiveForm(null)} /></Suspense>;
+        case "edit-profile": return <Suspense fallback={null}><EditVendorProfileForm  onClose={() => setActiveForm(null)} /></Suspense>;
+        case "bank-details": return <Suspense fallback={null}><DeactivateVendorForm   onClose={() => setActiveForm(null)} /></Suspense>;
         default: return null;
       }
     }
 
     if (r === "customer") {
       switch (activeForm) {
-        case "edit-profile":       return <EditProfileForm       onClose={() => setActiveForm(null)} />;
-        case "add-info":           return <AddInfoForm            onClose={() => setActiveForm(null)} />;
-        case "deactivate-account": return <DeactivateAccountForm  onClose={() => setActiveForm(null)} />;
+        case "edit-profile":       return <Suspense fallback={null}><EditProfileForm       onClose={() => setActiveForm(null)} /></Suspense>;
+        case "add-info":           return <Suspense fallback={null}><AddInfoForm            onClose={() => setActiveForm(null)} /></Suspense>;
+        case "deactivate-account": return <Suspense fallback={null}><DeactivateAccountForm  onClose={() => setActiveForm(null)} /></Suspense>;
         default: return null;
       }
     }
